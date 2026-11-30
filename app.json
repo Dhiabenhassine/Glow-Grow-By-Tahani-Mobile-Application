@@ -1,0 +1,71 @@
+{
+  "expo": {
+    "name": "Glow & Grow",
+    "slug": "glow-grow-by-tahani",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "glowgrow",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "com.glowgrowbytahani.app",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.glowgrowbytahani.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#232323",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-web-browser",
+      "expo-video",
+      "expo-image",
+      [
+        "expo-localization",
+        {
+          "supportsRTL": false,
+          "supportedLocales": {
+            "ios": [
+              "en",
+              "fr",
+              "ar"
+            ],
+            "android": [
+              "en",
+              "fr",
+              "ar"
+            ]
+          }
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#232323",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 220,
+          "resizeMode": "contain"
+        }
+      ],
+      "expo-status-bar",
+      "expo-font"
+    ],
+    "extra": {
+      "apiBaseUrl": "https://api.glowgrowbytahani.com/api",
+      "websiteUrl": "https://glowgrowbytahani.com",
+      "eas": {
+        "projectId": "202a3d2c-6dae-4ca7-ba75-cfe3f00a97fb"
+      }
+    },
+    "owner": "dhiabh"
+  }
+}
