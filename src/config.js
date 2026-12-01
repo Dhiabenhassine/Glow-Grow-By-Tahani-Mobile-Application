@@ -14,8 +14,8 @@ export const CONTACT = {
   phoneDisplay: '+966 53 137 9771',
   whatsapp: '966531379771',
   city: 'Riyadh, Saudi Arabia',
-  instagram: 'https://www.instagram.com/',
-  facebook: 'https://www.facebook.com/',
+  instagram: 'https://www.instagram.com/coach.tahani/',
+  facebook: 'https://www.facebook.com/tahani.kh.77',
 };
 
 export const COMMERCIAL_REGISTRATION = '7042490933';

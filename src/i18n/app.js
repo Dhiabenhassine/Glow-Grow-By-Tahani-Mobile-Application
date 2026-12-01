@@ -24,6 +24,10 @@ export const appTranslations = {
     'Please accept the terms and conditions.': 'Veuillez accepter les conditions générales.',
     'Call, message or email us: our team will get back to you within 24 hours.':
       'Appelez-nous, écrivez-nous ou envoyez un e-mail : notre équipe vous répond sous 24 heures.',
+    'Please fill in all the fields.': "Veuillez remplir tous les champs.",
+    Close: 'Fermer',
+    'Please enter a valid email address.': "Veuillez saisir une adresse e-mail valide.",
+    'Your email app will open with your message ready to send.': "Votre application e-mail va s'ouvrir avec votre message prêt à envoyer.",
   },
 
   ar: {
@@ -47,5 +51,9 @@ export const appTranslations = {
     'Please accept the terms and conditions.': 'يرجى الموافقة على الشروط والأحكام.',
     'Call, message or email us: our team will get back to you within 24 hours.':
       'اتصل بنا أو راسلنا أو أرسل بريداً إلكترونياً: سيرد عليك فريقنا خلال 24 ساعة.',
+    'Please fill in all the fields.': "يرجى تعبئة جميع الحقول.",
+    Close: 'إغلاق',
+    'Please enter a valid email address.': "يرجى إدخال بريد إلكتروني صحيح.",
+    'Your email app will open with your message ready to send.': "سيُفتح تطبيق البريد ورسالتك جاهزة للإرسال.",
   },
 };

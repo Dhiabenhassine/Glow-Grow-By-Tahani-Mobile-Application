@@ -17,6 +17,7 @@ import {
 import { LanguageProvider, useLanguage } from '../context/LanguageContext';
 import { AuthProvider, useAuth } from '../context/AuthContext';
 import { colors } from '../theme';
+import { LABELS } from '../i18n/services';
 
 // The app mirrors itself for Arabic (see LanguageContext), so keep the system layout LTR.
 I18nManager.allowRTL(false);
@@ -26,7 +27,8 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 SplashScreen.setOptions({ duration: 400, fade: true });
 
 function RootStack() {
-  const { t, ready } = useLanguage();
+  const { t, ready, language } = useLanguage();
+  const serviceLabels = LABELS[language] ?? LABELS.en;
   const { restoring } = useAuth();
   // Same font as the website (Poppins); a font error falls back to the system font.
   const [fontsLoaded, fontError] = useFonts({
@@ -64,8 +66,10 @@ function RootStack() {
         <Stack.Screen name="course/[id]" options={{ title: t('Course Lessons') }} />
         <Stack.Screen name="lesson" options={{ title: t('Lessons'), presentation: 'fullScreenModal' }} />
         <Stack.Screen name="healthy/[id]" options={{ title: t('Healthy Package Details') }} />
-        <Stack.Screen name="login" options={{ title: t('Login'), presentation: 'modal' }} />
+        <Stack.Screen name="login" options={{ headerShown: false, presentation: 'fullScreenModal' }} />
         <Stack.Screen name="about" options={{ title: t('About Us') }} />
+        <Stack.Screen name="services" options={{ title: serviceLabels.services }} />
+        <Stack.Screen name="services-details" options={{ title: serviceLabels.details }} />
         <Stack.Screen name="contact" options={{ title: t('Contact Us') }} />
         <Stack.Screen name="appointment" options={{ title: t('Appointment') }} />
         <Stack.Screen name="bmi" options={{ title: t('Weight Calculator') }} />

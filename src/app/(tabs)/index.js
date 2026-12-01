@@ -1,20 +1,15 @@
-import { useState } from 'react';
-import { Linking, Pressable, StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
+import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useLanguage } from '../../context/LanguageContext';
 import { LanguageSwitch, Screen } from '../../components/ui';
-import { CONTACT } from '../../config';
+import { BODY, DARK, Newsletter, SectionHead, SkewButton, WebFooter, Y, useFont } from '../../components/web';
 
 // Home page built like the website home (UserFront/src/pages/Home2.js), section by section:
 // banner, counters, about, our services, quote, expertise, newsletter, footer.
 // Colours and font are the website's (yellow theme "color_2", Poppins).
-const Y = '#FFE100'; // website --primary
-const DARK = '#232323'; // website --secondary
-const BODY = '#666666';
-
 const COUNTERS = [
   { value: '22', title: 'Certificate', title2: 'Trainers' },
   { value: '12', title: 'Years', title2: 'Experience' },
@@ -64,66 +59,14 @@ const SERVICES = [
 ];
 const PROGRESS = ['SPECIFIC PREPARATION', 'NUTRITION SKILLS', 'FULL BODY TRANSFORMATION'];
 
-/** Poppins like the website; Arabic uses the system font (Poppins has no Arabic letters). */
-function useFont() {
-  const { isRtl } = useLanguage();
-  return (weight = 400, italic = false) => {
-    if (isRtl) return { fontWeight: String(weight) };
-    const name = { 400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold', 800: 'ExtraBold' }[weight];
-    return { fontFamily: `Poppins_${weight}${name}${italic ? '_Italic' : ''}` };
-  };
-}
-
-/** Slanted button like the website's "btn-skew". */
-function SkewButton({ title, onPress, variant = 'primary', style }) {
-  const font = useFont();
-  const bg = variant === 'primary' ? Y : DARK;
-  const fg = variant === 'primary' ? '#000' : '#fff';
-  return (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={title}
-      style={({ pressed }) => [{ alignSelf: 'flex-start', opacity: pressed ? 0.85 : 1 }, style]}
-    >
-      <View style={[styles.skew, { backgroundColor: bg }]}>
-        <Text style={[styles.skewText, font(500), { color: fg }]}>{title}</Text>
-      </View>
-    </Pressable>
-  );
-}
-
-/** "Take The <Action>": first part dark, second part yellow, like the website section titles. */
-function SectionHead({ sub, title, highlight, center, light }) {
-  const font = useFont();
-  const { dir } = useLanguage();
-  const align = center ? 'center' : dir.textAlign;
-  return (
-    <View style={{ marginBottom: 14 }}>
-      {sub ? <Text style={[styles.sub, font(400), { textAlign: align }]}>{sub}</Text> : null}
-      <Text style={[styles.title, font(700), { textAlign: align, color: light ? '#fff' : DARK }]}>
-        {title} <Text style={{ color: Y }}>{highlight}</Text>
-      </Text>
-    </View>
-  );
-}
-
 export default function Home() {
   const { t, dir, isRtl } = useLanguage();
   const font = useFont();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
-  const [email, setEmail] = useState('');
 
   const heroH = Math.min(560, Math.max(440, width * 1.25));
   const txt = (extra) => [{ textAlign: dir.textAlign, writingDirection: dir.writingDirection }, extra];
-
-  const subscribe = () => {
-    const body = email.trim() ? `${t('Your Email Address')}: ${email.trim()}` : '';
-    Linking.openURL(
-      `mailto:${CONTACT.email}?subject=${encodeURIComponent(t('Subscribe To Our Newsletter'))}&body=${encodeURIComponent(body)}`,
-    ).catch(() => {});
-  };
 
   return (
     <Screen edges={[]} contentStyle={{ padding: 0, paddingBottom: 0 }} style={{ backgroundColor: '#fff' }}>
@@ -283,55 +226,11 @@ export default function Home() {
 
       {/* ───── Newsletter ───── */}
       <View style={[styles.section, { paddingTop: 0 }]}>
-        <View style={styles.newsletter}>
-          <Text style={[styles.newsTitle, font(700)]}>{t('Subscribe To Our Newsletter')}</Text>
-          <Text style={[styles.newsText, font(400)]}>{t('It is a long established fact that a reader will distracted.')}</Text>
-          <View style={styles.newsInputWrap}>
-            <TextInput
-              value={email}
-              onChangeText={setEmail}
-              placeholder={t('Your Email Address')}
-              placeholderTextColor="#777"
-              keyboardType="email-address"
-              autoCapitalize="none"
-              autoComplete="email"
-              accessibilityLabel={t('Your Email Address')}
-              style={[styles.newsInput, font(400), { textAlign: dir.textAlign }]}
-            />
-          </View>
-          <SkewButton title={t('Subscribe Now')} variant="dark" onPress={subscribe} style={{ alignSelf: 'stretch' }} />
-        </View>
+        <Newsletter />
       </View>
 
       {/* ───── Footer ───── */}
-      <View style={styles.footer}>
-        <Image
-          source={require('../../../assets/images/logo-footer.png')}
-          style={styles.footerLogo}
-          contentFit="contain"
-          accessibilityLabel="Glow & Grow by Tahani"
-        />
-        <Text style={[styles.footerText, font(400)]}>
-          {t('A Wonderful Serenity Has Taken Possession Of My Entire Soul, Like These.')}
-        </Text>
-        <Text style={[styles.footerHead, font(600)]}>{t('Our Socials')}</Text>
-        <View style={{ flexDirection: 'row', gap: 26, marginBottom: 30 }}>
-          <Pressable style={styles.social} onPress={() => Linking.openURL(CONTACT.facebook)} accessibilityLabel="Facebook">
-            <Ionicons name="logo-facebook" size={18} color="#000" />
-          </Pressable>
-          <Pressable style={styles.social} onPress={() => Linking.openURL(CONTACT.instagram)} accessibilityLabel="Instagram">
-            <Ionicons name="logo-instagram" size={18} color="#000" />
-          </Pressable>
-        </View>
-        <Text style={[styles.footerHead, font(600), { fontSize: 22, marginBottom: 6 }]}>{t('Locations')}</Text>
-        <View style={styles.footerLine} />
-        <Text style={[styles.footerHead, font(600), { marginTop: 10 }]}>{t('Riyadh, Saudi Arabia')}</Text>
-        <View style={styles.copyright}>
-          <Text style={[styles.footerText, font(400), { marginBottom: 0 }]}>
-            {`${t('Copyright ©')} ${new Date().getFullYear()} ${t('. All rights reserved.')}`}
-          </Text>
-        </View>
-      </View>
+      <WebFooter />
     </Screen>
   );
 }
@@ -380,13 +279,9 @@ const styles = StyleSheet.create({
 
   // generic
   section: { paddingHorizontal: 16, paddingVertical: 40 },
-  sub: { fontSize: 17, color: '#555', textTransform: 'uppercase', marginBottom: 2 },
-  title: { fontSize: 32, lineHeight: 40, color: DARK },
   lead: { fontSize: 16, lineHeight: 26, color: '#111', letterSpacing: 0.6, marginBottom: 16 },
   p: { fontSize: 15, lineHeight: 25, color: BODY, marginBottom: 20 },
   pBig: { fontSize: 16, lineHeight: 26, color: '#222', marginBottom: 18 },
-  skew: { transform: [{ skewX: '-15deg' }], paddingHorizontal: 34, paddingVertical: 14, alignItems: 'center' },
-  skewText: { fontSize: 15, transform: [{ skewX: '15deg' }] },
 
   // about
   aboutImages: { justifyContent: 'space-between', marginBottom: 34, height: 280 },
@@ -428,26 +323,4 @@ const styles = StyleSheet.create({
   progressBox: { backgroundColor: DARK, paddingHorizontal: 24, paddingTop: 26, paddingBottom: 16 },
   progressTitle: { fontSize: 15, color: '#fff', marginBottom: 4 },
   progressBar: { height: 8, backgroundColor: Y, transform: [{ skewX: '-20deg' }] },
-
-  // newsletter
-  newsletter: { backgroundColor: Y, paddingHorizontal: 28, paddingVertical: 34, gap: 14 },
-  newsTitle: { fontSize: 26, lineHeight: 32, color: '#fff', textAlign: 'center' },
-  newsText: { fontSize: 14, lineHeight: 22, color: '#fff', textAlign: 'center', marginBottom: 8 },
-  newsInputWrap: { backgroundColor: '#fff', transform: [{ skewX: '-15deg' }] },
-  newsInput: { transform: [{ skewX: '15deg' }], minHeight: 50, paddingHorizontal: 22, fontSize: 15, color: '#222' },
-
-  // footer
-  footer: { backgroundColor: DARK, alignItems: 'center', paddingTop: 44, paddingHorizontal: 24 },
-  footerLogo: { width: 208, height: 60, marginBottom: 22 },
-  footerText: { fontSize: 15, lineHeight: 24, color: '#aaa', textAlign: 'center', marginBottom: 34 },
-  footerHead: { fontSize: 17, color: '#fff', marginBottom: 14, textAlign: 'center' },
-  social: { width: 32, height: 32, backgroundColor: Y, alignItems: 'center', justifyContent: 'center' },
-  footerLine: { width: 70, height: 4, backgroundColor: Y, transform: [{ skewX: '-20deg' }] },
-  copyright: {
-    alignSelf: 'stretch',
-    borderTopWidth: 1,
-    borderTopColor: 'rgba(255,255,255,0.1)',
-    marginTop: 40,
-    paddingVertical: 24,
-  },
 });

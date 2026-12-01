@@ -7,6 +7,7 @@ import { CONTACT } from '../../config';
 import { openWebsite } from '../../lib/checkout';
 import { Card, LanguageSwitch, Row, Screen, T } from '../../components/ui';
 import { colors, radius, spacing } from '../../theme';
+import { LABELS } from '../../i18n/services';
 
 function Item({ icon, label, onPress }) {
   const { dir } = useLanguage();
@@ -24,7 +25,8 @@ function Item({ icon, label, onPress }) {
 }
 
 export default function More() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const serviceLabels = LABELS[language] ?? LABELS.en;
   return (
     <Screen>
       <Card>
@@ -33,6 +35,8 @@ export default function More() {
       </Card>
 
       <Item icon="information-circle" label={t('About Us')} onPress={() => router.push('/about')} />
+      <Item icon="grid" label={serviceLabels.services} onPress={() => router.push('/services')} />
+      <Item icon="reader" label={serviceLabels.details} onPress={() => router.push('/services-details')} />
       <Item icon="calendar" label={t('Book an Appointment')} onPress={() => router.push('/appointment')} />
       <Item icon="calculator" label={t('Weight Calculator')} onPress={() => router.push('/bmi')} />
       <Item icon="chatbubbles" label={t('Contact Us')} onPress={() => router.push('/contact')} />
