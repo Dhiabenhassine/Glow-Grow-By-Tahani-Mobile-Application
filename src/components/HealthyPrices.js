@@ -1,10 +1,10 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { useLanguage } from '../context/LanguageContext';
-import { formatPrice } from '../lib/api';
+import { formatSar } from '../lib/api';
 import { Row, T } from './ui';
 import { colors, radius, spacing } from '../theme';
 
-/** Monthly / quarterly prices of the healthy packages, with the original price when discounted. */
+/** Monthly / quarterly prices of the healthy packages (whole riyals), with the original price when discounted. */
 export function HealthyPrices({ pricePlans, pricePlansOriginal }) {
   const { t } = useLanguage();
   if (!pricePlans) return null;
@@ -21,8 +21,8 @@ export function HealthyPrices({ pricePlans, pricePlansOriginal }) {
         return (
           <View key={p.key} style={styles.box}>
             <T center variant="small">{p.label}</T>
-            {original && original > price ? <Text style={styles.old}>{formatPrice(original)}</Text> : null}
-            <Text style={styles.price}>{formatPrice(price)}</Text>
+            {original && original > price ? <Text style={styles.old}>{formatSar(original)}</Text> : null}
+            <Text style={styles.price}>{formatSar(price)}</Text>
           </View>
         );
       })}

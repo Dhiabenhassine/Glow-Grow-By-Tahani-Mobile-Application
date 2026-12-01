@@ -10,6 +10,7 @@ export const appTranslations = {
     'Coach Tahani': 'Coach Tahani',
     'Our website': 'Notre site web',
     From: 'À partir de',
+    SAR: 'SAR',
     'Try again': 'Réessayer',
     'No internet connection. Please try again.': 'Pas de connexion internet. Veuillez réessayer.',
     'Log in to see your subscriptions and watch your courses.':
@@ -38,6 +39,7 @@ export const appTranslations = {
     'Coach Tahani': 'الكوتش تهاني',
     'Our website': 'موقعنا الإلكتروني',
     From: 'ابتداءً من',
+    SAR: 'ر.س',
     'Try again': 'إعادة المحاولة',
     'No internet connection. Please try again.': 'لا يوجد اتصال بالإنترنت. يرجى المحاولة مرة أخرى.',
     'Log in to see your subscriptions and watch your courses.': 'سجّل الدخول لعرض اشتراكاتك ومشاهدة دوراتك.',

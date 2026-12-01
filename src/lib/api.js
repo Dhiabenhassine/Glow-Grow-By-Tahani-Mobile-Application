@@ -68,11 +68,17 @@ export async function api(path, { method = 'GET', body, auth = false, timeoutMs 
   return data;
 }
 
-/** Prices are stored in cents (USD), like on the website. */
-export function formatPrice(cents) {
-  if (cents == null || Number.isNaN(Number(cents))) return '';
-  const value = Number(cents) / 100;
-  return `$${value % 1 === 0 ? value.toFixed(0) : value.toFixed(2)}`;
+/** An amount in Saudi riyals, e.g. 75 -> "75 SAR", 74.96 -> "74.96 SAR" (Arabic: "75 ر.س"). */
+export function formatSar(riyals) {
+  if (riyals == null || Number.isNaN(Number(riyals))) return '';
+  const value = Math.round(Number(riyals) * 100) / 100;
+  return `${value % 1 === 0 ? value.toFixed(0) : value.toFixed(2)} ${translate('SAR')}`;
+}
+
+/** Pack prices are stored in halalas (1 SAR = 100 halalas), like on the website. */
+export function formatPrice(halalas) {
+  if (halalas == null || Number.isNaN(Number(halalas))) return '';
+  return formatSar(Number(halalas) / 100);
 }
 
 /** A pack plan's price after any promotion (the backend computes it, like on the website). */
