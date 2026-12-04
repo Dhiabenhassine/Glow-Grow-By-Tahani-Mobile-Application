@@ -73,6 +73,7 @@ function RootStack() {
         <Stack.Screen name="contact" options={{ title: t('Contact Us') }} />
         <Stack.Screen name="appointment" options={{ title: t('Appointment') }} />
         <Stack.Screen name="bmi" options={{ title: t('Weight Calculator') }} />
+        <Stack.Screen name="checkout" options={{ title: t('Secure payment') }} />
       </Stack>
     </>
   );

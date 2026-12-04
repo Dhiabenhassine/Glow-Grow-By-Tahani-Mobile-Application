@@ -57,11 +57,13 @@
         }
       ],
       "expo-status-bar",
-      "expo-font"
+      "expo-font",
+      "./plugins/withMoyasar"
     ],
     "extra": {
       "apiBaseUrl": "https://api.glowgrowbytahani.com/api",
       "websiteUrl": "https://glowgrowbytahani.com",
+      "applePayMerchantId": "",
       "eas": {
         "projectId": "202a3d2c-6dae-4ca7-ba75-cfe3f00a97fb"
       }

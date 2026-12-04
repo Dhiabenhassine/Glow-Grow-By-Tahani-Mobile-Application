@@ -6,3 +6,5 @@ dist/
 /ios
 *.log
 .env*.local
+*.apk
+*.aab

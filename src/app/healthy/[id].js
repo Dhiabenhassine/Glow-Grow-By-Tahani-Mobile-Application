@@ -19,7 +19,7 @@ export default function HealthyPackageDetails() {
     { auth: true }
   );
 
-  // Re-check after returning from the website checkout (skip the first focus: useApi already loaded)
+  // Re-check after returning from the payment screen (skip the first focus: useApi already loaded)
   const firstFocus = useRef(true);
   useFocusEffect(
     useCallback(() => {
@@ -46,7 +46,7 @@ export default function HealthyPackageDetails() {
         <T center style={{ marginBottom: spacing.lg, color: colors.danger }}>
           {t('Your subscription has expired or been canceled')}
         </T>
-        <Button title={t('Subscribe Now')} onPress={() => openHealthyCheckout(id)} />
+        <Button title={t('Subscribe Now')} onPress={() => openHealthyCheckout(id, name)} />
       </View>
     );
   }
@@ -98,9 +98,9 @@ export default function HealthyPackageDetails() {
         ) : (
           <Card style={{ marginTop: spacing.lg }}>
             <HealthyPrices pricePlans={data.pricePlans} pricePlansOriginal={data.pricePlansOriginal} />
-            <Button title={t('Subscribe Now')} icon="card" style={{ marginTop: spacing.md }} onPress={() => openHealthyCheckout(id)} />
+            <Button title={t('Subscribe Now')} icon="card" style={{ marginTop: spacing.md }} onPress={() => openHealthyCheckout(id, pkg.name)} />
             <T variant="small" center style={{ marginTop: spacing.sm }}>
-              {t('Payment is completed securely on our website.')}
+              {t('Payments are processed securely by Moyasar.')}
             </T>
           </Card>
         )}

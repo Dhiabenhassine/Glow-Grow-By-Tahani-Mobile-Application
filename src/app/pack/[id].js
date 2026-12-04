@@ -11,7 +11,7 @@ import { Badge, Button, Card, ErrorState, Loading, Row, Screen, T } from '../../
 import { colors, radius, spacing } from '../../theme';
 
 export default function PackDetails() {
-  const { id, categoryId } = useLocalSearchParams();
+  const { id } = useLocalSearchParams();
   const { t, dir } = useLanguage();
   const { isLoggedIn } = useAuth();
   const { data: pack, error, loading, refreshing, reload, refresh } = useApi(id ? `/courses/packs/${id}` : null);
@@ -36,7 +36,7 @@ export default function PackDetails() {
     }
   }, [id, isLoggedIn]);
 
-  // Runs when the screen opens and again when coming back from the website checkout or login
+  // Runs when the screen opens and again when coming back from the payment screen or login
   useFocusEffect(
     useCallback(() => {
       checkAccess();
@@ -48,7 +48,7 @@ export default function PackDetails() {
       router.push('/login');
       return;
     }
-    openPackCheckout(categoryId || pack?.category_id, id);
+    openPackCheckout(id, pack?.name);
   };
 
   const openCourse = (course) => {
@@ -122,7 +122,7 @@ export default function PackDetails() {
           })}
           <Button title={isLoggedIn ? t('Purchase Now') : t('Login')} icon={isLoggedIn ? 'card' : 'log-in'} onPress={buy} />
           <T variant="small" center style={{ marginTop: spacing.sm }}>
-            {t('Payment is completed securely on our website.')}
+            {t('Payments are processed securely by Moyasar.')}
           </T>
         </View>
       ) : null}
